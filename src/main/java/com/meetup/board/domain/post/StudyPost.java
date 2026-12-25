@@ -99,4 +99,38 @@ public class StudyPost {
     public boolean isAuthor(Long userId) {
         return this.author.getId().equals(userId);
     }
+
+    //수정 메서드
+    public void updatePost(
+            String title,
+            String content,
+            PostCategory category,
+            Integer capacity,
+            LocalDateTime deadline,
+            String openChatUrl
+    ) {
+        if (title != null) {
+            this.title = title;
+        }
+
+        if (content != null) {
+            this.content = content;
+        }
+
+        if (category != null) {
+            this.category = category;
+        }
+
+        if (capacity != null) {
+            this.capacity = capacity;
+        }
+
+        if (deadline != null) {
+            this.deadline = deadline;
+        }
+
+        if (openChatUrl != null) {
+            this.openChatUrl = openChatUrl;
+        }
+    }
 }
