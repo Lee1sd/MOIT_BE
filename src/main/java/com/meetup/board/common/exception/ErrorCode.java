@@ -34,9 +34,14 @@ public enum ErrorCode {
     POST_ACCESS_DENIED(HttpStatus.FORBIDDEN, "작성자만 삭제할 수 있습니다."),
     COMMENT_ACCESS_DENIED(HttpStatus.FORBIDDEN, "작성자만 삭제할 수 있습니다."),
     COMMENT_UPDATE_DENIED(HttpStatus.FORBIDDEN, "본인 댓글만 수정할 수 있습니다."),
-    APPLICATION_ACCESS_DENIED(HttpStatus.FORBIDDEN, "본인 신청만 취소할 수 있습니다.");
+    APPLICATION_ACCESS_DENIED(HttpStatus.FORBIDDEN, "본인 신청만 취소할 수 있습니다."),
     // TODO: StudyPostService/CommentService의 NotFoundException·ForbiddenException 확인 후 추가
 
+    // 게시글 수정 관련
+    INVALID_TITLE(HttpStatus.BAD_REQUEST, "제목은 공백일 수 없습니다."),
+    INVALID_CONTENT(HttpStatus.BAD_REQUEST, "내용은 공백일 수 없습니다."),
+    INVALID_CAPACITY(HttpStatus.BAD_REQUEST, "모집 정원은 현재 참여 인원보다 작을 수 없습니다."),
+    INVALID_DEADLINE(HttpStatus.BAD_REQUEST, "모집 마감일은 과거일 수 없습니다.");
     private final HttpStatus status;
     private final String message;
 }
